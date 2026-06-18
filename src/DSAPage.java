@@ -1,5 +1,4 @@
 import javax.swing.*;
-import javax.swing.border.*;
 import java.awt.*;
 
 public class DSAPage extends JPanel {
@@ -83,7 +82,6 @@ public class DSAPage extends JPanel {
         codeArea.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
         codeArea.setRows(8);
 
-        // Complexity chips row
         JPanel chips = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
         chips.setOpaque(false);
         chips.add(chip("⏱ " + timeComplex, UITheme.YELLOW));

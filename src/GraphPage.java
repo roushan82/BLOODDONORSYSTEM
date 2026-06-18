@@ -1,7 +1,5 @@
 import javax.swing.*;
-import javax.swing.border.*;
 import java.awt.*;
-import java.awt.geom.*;
 import java.util.*;
 import java.util.List;
 
@@ -32,7 +30,6 @@ public class GraphPage extends JPanel {
         desc.setFont(UITheme.FONT_BODY);
         top.add(desc, BorderLayout.CENTER);
 
-        // Controls
         JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 14, 6));
         controls.setOpaque(false);
 
@@ -49,17 +46,22 @@ public class GraphPage extends JPanel {
         JButton bfsBtn   = UITheme.secondaryButton("🔵 BFS");
         JButton dfsBtn   = UITheme.secondaryButton("🔴 DFS");
         JButton resetBtn = UITheme.outlineButton("Reset");
+        JButton liveBtn =UITheme.primaryButton("Live Distance");
+        JButton compareBtn =UITheme.primaryButton("Compare Algorithms");
 
         dijkBtn.addActionListener(e -> runDijkstra());
         bfsBtn.addActionListener(e -> runBFS());
         dfsBtn.addActionListener(e -> runDFS());
         resetBtn.addActionListener(e -> { canvas.reset(); resultArea.setText(""); });
+        compareBtn.addActionListener(e -> {String src =(String) fromCombo.getSelectedItem();String dst =(String) toCombo.getSelectedItem();
+        resultArea.setText(HospitalGraph.compareAlgorithms(src,dst));});
 
         controls.add(fromGroup);
         controls.add(toGroup);
         controls.add(dijkBtn);
         controls.add(bfsBtn);
         controls.add(dfsBtn);
+        controls.add(compareBtn);
         controls.add(resetBtn);
 
         top.add(controls, BorderLayout.SOUTH);
@@ -93,25 +95,91 @@ public class GraphPage extends JPanel {
     }
 
     private void runDijkstra() {
-        String src  = (String) fromCombo.getSelectedItem();
-        String dest = (String) toCombo.getSelectedItem();
-        if (src.equals(dest)) { BloodLinkUI.showToast("Source and destination are the same!", true); return; }
 
-        HospitalGraph.DijkstraResult result = HospitalGraph.dijkstra(src, dest);
-        canvas.highlight(result.path, Collections.emptyList(), Collections.emptyList(), "dijkstra");
+    String src =
+        (String) fromCombo.getSelectedItem();
 
-        if (result.distance == -1) {
-            resultArea.setForeground(UITheme.CRIMSON_GLOW);
-            resultArea.setText("❌ No path found from " + src + " to " + dest);
-        } else {
-            resultArea.setForeground(UITheme.GREEN);
-            resultArea.setText("⚡ Dijkstra Shortest Path\n"
-                + String.join(" → ", result.path) + "\n"
-                + "Total Distance: " + result.distance + " km"
-                + "   |   Algorithm: Min-Heap Dijkstra  O((V+E) log V)");
-            BloodLinkUI.showToast("Shortest path: " + result.distance + " km");
-        }
+    String dest =
+        (String) toCombo.getSelectedItem();
+
+    if (src.equals(dest)) {
+
+        BloodLinkUI.showToast(
+            "Source and destination are the same!",
+            true
+        );
+
+        return;
     }
+
+    HospitalGraph.DijkstraResult result =
+        HospitalGraph.dijkstra(
+            src,
+            dest
+        );
+
+    canvas.highlight(
+        result.path,
+        Collections.emptyList(),
+        Collections.emptyList(),
+        "dijkstra"
+    );
+
+    if (result.distance == -1) {
+
+        resultArea.setForeground(
+            UITheme.CRIMSON_GLOW
+        );
+
+        resultArea.setText(
+            "❌ No path found from "
+            + src
+            + " to "
+            + dest
+        );
+
+        return;
+    }
+
+    int eta =
+    HospitalGraph.getPathETA(
+        result.path
+    );
+
+    resultArea.setForeground(
+        UITheme.GREEN
+    );
+
+    resultArea.setText(
+
+        "⚡ Dijkstra Shortest Path\n\n"
+
+        + String.join(
+            " → ",
+            result.path
+        )
+
+        + "\n\nDistance: "
+        + result.distance
+        + " km"
+
+        + "\nETA: "
+        + eta
+        + " min"
+
+        + "\nSource: OpenStreetMap (OSRM)"
+
+        + "\nAlgorithm: Min-Heap Dijkstra"
+    );
+
+    BloodLinkUI.showToast(
+        "Distance: "
+        + result.distance
+        + " km | ETA: "
+        + eta
+        + " min"
+    );
+}
 
     private void runBFS() {
         String src  = (String) fromCombo.getSelectedItem();
@@ -136,10 +204,8 @@ public class GraphPage extends JPanel {
         BloodLinkUI.showToast("DFS visited " + order.size() + " hospitals");
     }
 
-    // ── Inner Canvas ─────────────────────────────────────────────────────────
     static class GraphCanvas extends JPanel {
 
-        // Fixed node positions (proportional 0..1)
         private static final Map<String, double[]> POS = new LinkedHashMap<>();
         static {
             POS.put("AIIMS Delhi",   new double[]{0.40, 0.36});
@@ -176,7 +242,6 @@ public class GraphPage extends JPanel {
 
             int W = getWidth(), H = getHeight();
 
-            // Draw edges
             for (Map.Entry<String, List<int[]>> entry : HospitalGraph.ADJ.entrySet()) {
                 String from = entry.getKey();
                 double[] fp = POS.get(from);
@@ -202,7 +267,6 @@ public class GraphPage extends JPanel {
                     }
                     g2.drawLine(fx, fy, tx, ty);
 
-                    // Weight label
                     int mx = (fx+tx)/2, my = (fy+ty)/2;
                     g2.setFont(UITheme.FONT_MONO);
                     g2.setColor(isDijk ? new Color(0xFF8A8A) : isBFS ? new Color(0x5DADE2) : new Color(0x666666));
@@ -210,7 +274,6 @@ public class GraphPage extends JPanel {
                 }
             }
 
-            // Draw nodes
             g2.setStroke(new BasicStroke(2f));
             for (Map.Entry<String, double[]> entry : POS.entrySet()) {
                 String h = entry.getKey();
@@ -235,7 +298,6 @@ public class GraphPage extends JPanel {
                 g2.setColor(stroke);
                 g2.drawOval(x-r, y-r, r*2, r*2);
 
-                // Abbreviation inside node
                 String abbr = Arrays.stream(h.split(" ")).map(w -> String.valueOf(w.charAt(0))).reduce("", String::concat);
                 abbr = abbr.substring(0, Math.min(3, abbr.length()));
                 g2.setFont(new Font("Consolas", Font.BOLD, 11));
@@ -243,7 +305,6 @@ public class GraphPage extends JPanel {
                 FontMetrics fm = g2.getFontMetrics();
                 g2.drawString(abbr, x - fm.stringWidth(abbr)/2, y + fm.getAscent()/2 - 2);
 
-                // Label below
                 g2.setFont(UITheme.FONT_SMALL);
                 g2.setColor(isDijk ? new Color(0xFF8A8A) : new Color(0xAAAAAA));
                 String shortName = h.split(" ")[0];

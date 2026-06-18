@@ -2,13 +2,8 @@ import javax.swing.*;
 import javax.swing.border.*;
 import java.awt.*;
 
-/**
- * BloodLink Design System — Dark Charcoal + Crimson theme
- * Mirrors the HTML/CSS version exactly.
- */
 public class UITheme {
 
-    // ── Palette (matches CSS vars) ───────────────────────────────────────────
     public static final Color CHARCOAL      = new Color(0x1A1A1A);
     public static final Color GREY          = new Color(0x2D2D2D);
     public static final Color MID_GREY      = new Color(0x4A4A4A);
@@ -24,7 +19,6 @@ public class UITheme {
     public static final Color ACCENT        = new Color(0xFF6B35);
     public static final Color BORDER        = new Color(0x333333);
 
-    // ── Fonts ────────────────────────────────────────────────────────────────
     public static final Font FONT_DISPLAY = new Font("Segoe UI", Font.BOLD, 28);
     public static final Font FONT_TITLE   = new Font("Segoe UI", Font.BOLD, 16);
     public static final Font FONT_LABEL   = new Font("Segoe UI", Font.PLAIN, 11);
@@ -33,7 +27,6 @@ public class UITheme {
     public static final Font FONT_MONO    = new Font("Consolas", Font.PLAIN, 12);
     public static final Font FONT_SMALL   = new Font("Segoe UI", Font.PLAIN, 10);
 
-    // ── Buttons ──────────────────────────────────────────────────────────────
     public static JButton primaryButton(String text) {
         return styledBtn(text, CRIMSON, CRIMSON_GLOW, WHITE);
     }
@@ -93,7 +86,6 @@ public class UITheme {
         return btn;
     }
 
-    // ── Input Fields ─────────────────────────────────────────────────────────
     public static JTextField styledField(String placeholder) {
         JTextField tf = new JTextField() {
             @Override protected void paintComponent(Graphics g) {
@@ -156,7 +148,6 @@ public class UITheme {
         return ta;
     }
 
-    // ── Labels ───────────────────────────────────────────────────────────────
     public static JLabel label(String text) {
         JLabel l = new JLabel(text.toUpperCase());
         l.setFont(FONT_LABEL);
@@ -171,7 +162,6 @@ public class UITheme {
         return l;
     }
 
-    // ── Card Panel ───────────────────────────────────────────────────────────
     public static JPanel card() {
         JPanel p = new JPanel() {
             @Override protected void paintComponent(Graphics g) {
@@ -189,7 +179,6 @@ public class UITheme {
         return p;
     }
 
-    // ── Stat Card ─────────────────────────────────────────────────────────────
     public static JPanel statCard(String number, String label) {
         JPanel p = new JPanel(new BorderLayout(0, 4)) {
             @Override protected void paintComponent(Graphics g) {
@@ -221,7 +210,6 @@ public class UITheme {
         return p;
     }
 
-    // ── Dark scroll pane ─────────────────────────────────────────────────────
     public static JScrollPane darkScroll(Component view) {
         JScrollPane sp = new JScrollPane(view);
         sp.setBackground(CHARCOAL);
@@ -231,7 +219,6 @@ public class UITheme {
         return sp;
     }
 
-    // ── Placeholder ───────────────────────────────────────────────────────────
     public static void placeholder(JTextField tf, String ph) {
         tf.setText(ph);
         tf.setForeground(LIGHT_GREY);

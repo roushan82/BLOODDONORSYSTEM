@@ -19,7 +19,6 @@ public class Donor {
         this.date    = date;
     }
 
-    // Legacy constructor for file-based compat
     public Donor(String name, String blood, String city) {
         this(0, name, 0, blood, "", city, 1, java.time.LocalDate.now().toString());
     }

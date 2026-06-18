@@ -2,13 +2,10 @@ import java.sql.*;
 
 public class DBConnection {
 
-    // useSSL=false aur serverTimezone add karo — MySQL 8 ke liye zaroori hai
     private static final String URL  = "jdbc:mysql://localhost:3306/bloodlink?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
     private static final String USER = "root";
-    private static final String PASS = "raghav"; // <-- apna password yahan likhein
+    private static final String PASS = "raghav";
 
-    // Har call pe fresh connection — singleton mat use karo
-    // try-with-resources singleton ko close kar deta tha, isliye 0 insert ho raha tha
     public static Connection getConnection() throws Exception {
         Class.forName("com.mysql.cj.jdbc.Driver");
         return DriverManager.getConnection(URL, USER, PASS);

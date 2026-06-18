@@ -1,13 +1,10 @@
 import javax.swing.*;
-import javax.swing.border.*;
 import java.awt.*;
-import java.awt.event.*;
 
 public class BloodLinkUI extends JFrame {
 
     private DonorService service;
 
-    // Pages
     private DashboardPage dashPage;
     private AddDonorPage  addPage;
     private SearchPage    searchPage;
@@ -17,13 +14,11 @@ public class BloodLinkUI extends JFrame {
     private JPanel contentArea;
     private JPanel currentPage;
 
-    // Static toast for global access
     private static JWindow toastWindow;
     private static JLabel  toastLabel;
     private static Timer   toastTimer;
 
     public BloodLinkUI() {
-        // Test DB connection first — show clear error if it fails
         if (!DBConnection.testConnection()) {
             JOptionPane.showMessageDialog(null,
                 "Database connection failed!\n\n" +
@@ -57,7 +52,6 @@ public class BloodLinkUI extends JFrame {
         showPage(dashPage);
     }
 
-    // ── Header / Nav bar ─────────────────────────────────────────────────────
     private JPanel buildHeader() {
         JPanel header = new JPanel(new BorderLayout()) {
             @Override protected void paintComponent(Graphics g) {
@@ -71,7 +65,6 @@ public class BloodLinkUI extends JFrame {
         header.setPreferredSize(new Dimension(0, 62));
         header.setBorder(BorderFactory.createEmptyBorder(0, 24, 0, 24));
 
-        // Logo
         JPanel logo = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         logo.setOpaque(false);
 
@@ -85,11 +78,9 @@ public class BloodLinkUI extends JFrame {
         logo.add(drop);
         logo.add(name);
 
-        // Nav buttons
         JPanel nav = new JPanel(new FlowLayout(FlowLayout.RIGHT, 4, 12));
         nav.setOpaque(false);
 
-        // We'll store nav buttons so we can highlight the active one
         JButton[] navBtns = new JButton[5];
         navBtns[0] = navBtn("Dashboard");
         navBtns[1] = navBtn("Add Donor");
@@ -97,7 +88,7 @@ public class BloodLinkUI extends JFrame {
         navBtns[3] = navBtn("Graph");
         navBtns[4] = navBtn("DSA Concepts");
 
-        // Init pages
+
         dashPage   = new DashboardPage(service);
         addPage    = new AddDonorPage(service, null, () -> {
             dashPage.refresh();
@@ -155,7 +146,6 @@ public class BloodLinkUI extends JFrame {
         return btn;
     }
 
-    // ── Content area ─────────────────────────────────────────────────────────
     private JPanel buildContent() {
         contentArea = new JPanel(new BorderLayout());
         contentArea.setBackground(UITheme.CHARCOAL);
@@ -170,7 +160,6 @@ public class BloodLinkUI extends JFrame {
         contentArea.repaint();
     }
 
-    // ── Toast ─────────────────────────────────────────────────────────────────
     private void initToast() {
         toastWindow = new JWindow(this);
         toastLabel = new JLabel("", SwingConstants.CENTER);
@@ -192,7 +181,6 @@ public class BloodLinkUI extends JFrame {
         toastLabel.setBackground(error ? UITheme.CRIMSON_GLOW : UITheme.GREEN);
         toastWindow.pack();
 
-        // Position bottom-right relative to screen
         Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
         toastWindow.setLocation(screen.width - toastWindow.getWidth() - 30,
                                 screen.height - toastWindow.getHeight() - 60);

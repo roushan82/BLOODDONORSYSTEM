@@ -3,7 +3,6 @@ import java.util.*;
 
 public class DonorService {
 
-    // ── Blood compatibility (matches HTML COMPAT_MAP) ────────────────────────
     public static final Map<String, List<String>> COMPAT_MAP = new LinkedHashMap<>();
     public static final String[] GROUPS = {"A+","A-","B+","B-","AB+","AB-","O+","O-"};
 
@@ -18,7 +17,6 @@ public class DonorService {
         COMPAT_MAP.put("O-",  Arrays.asList("O-"));
     }
 
-    // ── In-memory structures ─────────────────────────────────────────────────
     private Map<String, List<Donor>> hashMap = new HashMap<>();
     private List<Donor> allDonors = new ArrayList<>();
 
@@ -27,7 +25,6 @@ public class DonorService {
         loadFromDB();
     }
 
-    // ── DB operations ────────────────────────────────────────────────────────
     private void loadFromDB() {
         allDonors.clear();
         for (String g : GROUPS) hashMap.get(g).clear();
@@ -53,6 +50,27 @@ public class DonorService {
         } catch (Exception e) {
             System.err.println("Load from DB failed: " + e.getMessage());
         }
+    }
+
+    public boolean donorExists(String contact) {
+        try(Connection con = DBConnection.getConnection();
+        PreparedStatement ps =
+            con.prepareStatement(
+                "SELECT COUNT(*) FROM donors WHERE contact=?")) {
+
+            ps.setString(1, contact);
+
+            ResultSet rs = ps.executeQuery();
+
+            if(rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+
+        } catch(Exception e) {
+            e.printStackTrace();
+        }
+
+        return false;
     }
 
     public boolean addDonor(Donor d) {
@@ -96,7 +114,6 @@ public class DonorService {
         }
     }
 
-    // ── Queries ───────────────────────────────────────────────────────────────
     public List<Donor> getAll() { return allDonors; }
 
     public List<Donor> getByBlood(String blood) {

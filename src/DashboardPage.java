@@ -1,5 +1,4 @@
 import javax.swing.*;
-import javax.swing.border.*;
 import java.awt.*;
 import java.util.*;
 import java.util.List;
@@ -10,7 +9,6 @@ public class DashboardPage extends JPanel {
     private JPanel statsPanel;
     private JPanel donorsPanel;
 
-    // Stat labels to update
     private JLabel lblTotal, lblAPos, lblOPos, lblANeg, lblONeg, lblAB;
 
     public DashboardPage(DonorService service) {
@@ -55,7 +53,6 @@ public class DashboardPage extends JPanel {
         JPanel p = new JPanel(new BorderLayout(0, 16));
         p.setOpaque(false);
 
-        // Stats row
         statsPanel = new JPanel(new GridLayout(1, 6, 10, 0));
         statsPanel.setOpaque(false);
 
@@ -66,13 +63,11 @@ public class DashboardPage extends JPanel {
         lblONeg  = addStat("0", "O- Donors");
         lblAB    = addStat("0", "AB Group");
 
-        // Compatibility matrix
         JPanel matCard = UITheme.card();
         matCard.setLayout(new BorderLayout(0, 10));
         matCard.add(UITheme.titleLabel("Blood Compatibility Matrix", "GRAPH EDGES"), BorderLayout.NORTH);
         matCard.add(buildCompatMatrix(), BorderLayout.CENTER);
 
-        // Recent donors
         JLabel recentTitle = UITheme.titleLabel("Recent Donors", "BST IN-ORDER");
         recentTitle.setBorder(BorderFactory.createEmptyBorder(4, 0, 8, 0));
 
@@ -137,7 +132,6 @@ public class DashboardPage extends JPanel {
             data[r][0] = groups[r];
             List<String> donors = DonorService.COMPAT_MAP.get(groups[r]);
             for (int c = 0; c < groups.length; c++) {
-                // Can groups[r] donate to groups[c]?
                 List<String> canDonate = DonorService.COMPAT_MAP.get(groups[c]);
                 data[r][c+1] = (canDonate != null && canDonate.contains(groups[r])) ? "✓" : "·";
             }
@@ -208,7 +202,6 @@ public class DashboardPage extends JPanel {
         card.setOpaque(false);
         card.setBorder(BorderFactory.createEmptyBorder(12, 16, 12, 12));
 
-        // Top row: name + blood badge
         JPanel top = new JPanel(new BorderLayout());
         top.setOpaque(false);
 
@@ -234,7 +227,6 @@ public class DashboardPage extends JPanel {
         top.add(name, BorderLayout.CENTER);
         top.add(badge, BorderLayout.EAST);
 
-        // Info
         JLabel info = new JLabel("<html><font color='#888'>🏥 " + d.city
             + "<br>📅 " + d.date + "  Age: " + d.age
             + "<br>📞 " + d.contact

@@ -1,5 +1,4 @@
 import javax.swing.*;
-import javax.swing.border.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.List;
@@ -26,7 +25,6 @@ public class SearchPage extends JPanel {
         JPanel p = new JPanel(new BorderLayout(0, 12));
         p.setOpaque(false);
 
-        // Search bar
         JPanel searchRow = new JPanel(new BorderLayout(10, 0));
         searchRow.setOpaque(false);
 
@@ -41,7 +39,6 @@ public class SearchPage extends JPanel {
         searchRow.add(searchField, BorderLayout.CENTER);
         searchRow.add(searchBtn, BorderLayout.EAST);
 
-        // Filter buttons
         JPanel filterRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         filterRow.setOpaque(false);
 
@@ -56,7 +53,6 @@ public class SearchPage extends JPanel {
             filterRow.add(fb);
         }
 
-        // Compatibility row
         JPanel compatRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         compatRow.setOpaque(false);
 
@@ -72,7 +68,6 @@ public class SearchPage extends JPanel {
         compatRow.add(compatLbl);
         compatRow.add(compatCombo);
 
-        // Results area
         resultsPanel = new JPanel(new GridLayout(0, 3, 10, 10));
         resultsPanel.setOpaque(false);
         resultsPanel.setBorder(BorderFactory.createEmptyBorder(4, 0, 4, 0));

@@ -1,5 +1,4 @@
 import javax.swing.*;
-import javax.swing.border.*;
 import java.awt.*;
 import java.time.LocalDate;
 import java.util.function.Consumer;
@@ -31,7 +30,6 @@ public class AddDonorPage extends JPanel {
         JPanel card = UITheme.card();
         card.setLayout(new BorderLayout(0, 16));
 
-        // 3-column grid for fields
         JPanel grid = new JPanel(new GridLayout(2, 3, 14, 12));
         grid.setOpaque(false);
 
@@ -50,7 +48,6 @@ public class AddDonorPage extends JPanel {
         grid.add(fieldGroup("City / Hospital", tfCity));
         grid.add(fieldGroup("Units Available", tfUnits));
 
-        // Buttons
         JPanel btnRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         btnRow.setOpaque(false);
 
@@ -128,6 +125,15 @@ public class AddDonorPage extends JPanel {
             return;
         }
 
+        if (service.donorExists(contact)) {
+            log("⚠ Donor already exists with contact: " + contact, "err");
+            BloodLinkUI.showToast(
+            "Donor already registered with this contact number!",
+            true
+            );
+            return;
+        }
+
         int units = 1;
         try { units = Integer.parseInt(unitStr); } catch (Exception ignored) {}
 
@@ -156,6 +162,12 @@ public class AddDonorPage extends JPanel {
     }
 
     private void loadSample() {
+
+    if(service.count() > 0){
+        BloodLinkUI.showToast("Sample data already loaded!", true);
+        return;
+    }
+
         String[][] samples = {
             {"Arjun Sharma","28","O+","9876543210","AIIMS Delhi","2"},
             {"Priya Mehta","34","A+","8765432109","Apollo","1"},
